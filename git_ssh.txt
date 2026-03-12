@@ -1,0 +1,28 @@
+Check Existing SSH Keys
+ls ~/.ssh
+(if you don't have any ssh key run next command)
+
+
+Generate New SSH Key
+ssh-keygen -t ed25519 -C "your_email@example.com"
+
+Start SSH Agent
+eval "$(ssh-agent -s)"
+
+Add SSH Key to Agent
+ssh-add ~/.ssh/id_ed25519
+
+Copy SSH Public Key
+cat ~/.ssh/id_ed25519.pub    (if you run this you get one key , just copy that key)
+
+Add SSH Key to GitHub
+open github settings
+on sidebar can you see (SSH and GPS keys) open it.
+create a new ssh key
+and paste it that copied key .
+
+Test SSH Connection
+ssh -T git@github.com
+(you should see : Hi username! You've successfully authenticated)
+
+ssh implemented successfully.
